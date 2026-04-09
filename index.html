@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>alllign partners</title>
+<meta name="description" content="あなたの会社の変革は、現場まで届いていますか。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,200;0,300;0,400;0,500;0,600;1,300;1,400&family=Shippori+Mincho:wght@400;500;600&family=Noto+Sans+JP:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+
+:root {
+  --green: #6f9424; --green-light: #8ebd2e; --green-dark: #506b1a;
+  --grey: #737373; --grey-light: #8c8c8c; --grey-border: #dfddd8; --grey-bg: #f6f5f2;
+  --white: #ffffff; --text: #222220; --text-sub: #555553; --amber: #C49A2A;
+  --heading-jp: 'Shippori Mincho','Yu Mincho',serif;
+  --body: 'Poppins','Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif;
+  --ui: 'Poppins','Helvetica Neue',sans-serif;
+  --ease: cubic-bezier(0.16,1,0.3,1);
+}
+*,*::before,*::after { margin:0; padding:0; box-sizing:border-box; }
+html { font-size:17px; scroll-behavior:smooth; -webkit-font-smoothing:antialiased; }
+body { background:var(--white); color:var(--text); font-family:var(--body); font-weight:300; line-height:2; letter-spacing:0.02em; overflow-x:hidden; }
+::selection { background:rgba(111,148,36,0.15); }
+
+/* NAV */
+nav { position:fixed; top:0; left:0; right:0; z-index:100; padding:26px clamp(28px,5vw,80px); display:flex; justify-content:space-between; align-items:center; transition:all 0.5s var(--ease); }
+nav.scrolled { padding:14px clamp(28px,5vw,80px); background:rgba(255,255,255,0.92); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); box-shadow:0 1px 0 var(--grey-border); }
+.nav-logo { display:flex; align-items:center; text-decoration:none; }
+.nav-logo-img { height:36px; width:auto; }
+.nav-links { display:flex; gap:36px; list-style:none; }
+.nav-links a { font-family:var(--ui); font-size:0.72rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--grey); text-decoration:none; transition:color 0.3s; }
+.nav-links a:hover { color:var(--green); }
+
+/* HERO */
+.hero { min-height:75vh; display:grid; grid-template-columns:1fr 1fr; position:relative; }
+.hero::before { content:''; position:absolute; top:0; left:0; width:clamp(5px,0.6vw,8px); height:100%; background:linear-gradient(to bottom,var(--green-light),var(--green),var(--green-dark)); z-index:2; }
+.hero-inner { display:flex; flex-direction:column; justify-content:center; padding:0 clamp(40px,5vw,72px) 0 clamp(48px,6vw,100px); position:relative; z-index:1; }
+.hero-photo { position:relative; overflow:hidden; }
+.hero-photo img { width:100%; height:100%; object-fit:cover; object-position:center 40%; display:block; }
+.hero-photo::after { content:''; position:absolute; inset:0; background:linear-gradient(135deg,rgba(80,107,26,0.08) 0%,rgba(111,148,36,0.03) 40%,transparent 70%); pointer-events:none; }
+.hero h1 { font-family:var(--heading-jp); font-weight:500; font-size:clamp(2.2rem,4.8vw,4rem); line-height:1.45; letter-spacing:0.04em; color:var(--text); margin-bottom:28px; }
+.hero h1 span.line { display:block; opacity:0; transform:translateY(32px); animation:fadeUp 1s var(--ease) 0.4s forwards; }
+.hero h1 span.line:nth-child(2) { animation-delay:0.55s; }
+.hero h1 span.line:nth-child(3) { animation-delay:0.7s; }
+.hero h1 .green { color:var(--green); }
+.hero-sub { font-size:1rem; font-weight:300; color:var(--text-sub); max-width:520px; line-height:2.1; opacity:0; transform:translateY(16px); animation:fadeUp 0.8s var(--ease) 0.9s forwards; }
+.hero-scroll { position:absolute; bottom:32px; left:clamp(28px,5vw,80px); writing-mode:vertical-rl; font-family:var(--ui); font-size:0.6rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--grey-light); opacity:0; animation:fadeIn 0.6s var(--ease) 1.3s forwards; z-index:2; }
+.hero-scroll::after { content:''; display:block; width:1px; height:40px; background:var(--grey-light); margin:10px auto 0; animation:pulse 2.4s ease-in-out infinite; }
+
+/* SHARED */
+.container { max-width:1140px; margin:0 auto; padding:0 clamp(40px,6vw,100px); }
+section { padding:clamp(80px,12vh,160px) 0; }
+.label { font-family:var(--ui); font-size:0.7rem; letter-spacing:0.3em; text-transform:uppercase; color:var(--green); margin-bottom:20px; }
+.divider { height:1px; background:var(--grey-border); max-width:1140px; margin:0 auto; }
+
+/* ABOUT */
+.about { position:relative; overflow:hidden; }
+.about-deco { position:absolute; right:-4vw; top:10%; width:180px; height:360px; opacity:0.08; pointer-events:none; }
+.about-grid { display:grid; grid-template-columns:1fr 1.6fr; gap:clamp(48px,8vw,120px); align-items:start; }
+.about-heading { font-family:var(--heading-jp); font-weight:500; font-size:clamp(1.6rem,2.6vw,2.4rem); line-height:1.6; letter-spacing:0.04em; position:sticky; top:28vh; }
+.about-heading em { font-style:normal; color:var(--green); }
+.about-body p { font-size:1rem; line-height:2.2; color:var(--text-sub); margin-bottom:24px; }
+.about-accent { font-size:1.05rem; color:var(--text); font-weight:400; border-left:2px solid var(--green); padding-left:24px; margin:36px 0; }
+
+/* ORIGIN */
+.origin { padding:clamp(48px,6vh,72px) 0; background:var(--grey-bg); text-align:center; position:relative; overflow:hidden; }
+.origin::before { content:''; position:absolute; top:-60px; left:50%; transform:translateX(-50%); width:400px; height:400px; border:1px solid rgba(111,148,36,0.08); border-radius:50%; pointer-events:none; }
+.origin p { font-family:var(--body); font-size:clamp(1rem,1.5vw,1.15rem); font-weight:300; line-height:2.3; color:var(--text-sub); max-width:620px; margin:0 auto; position:relative; }
+.origin p strong { font-family:var(--ui); font-weight:500; color:var(--green); }
+
+/* SERVICES */
+.services { position:relative; }
+.svc-header { margin-bottom:clamp(48px,6vh,80px); }
+.svc-header h2 { font-family:var(--heading-jp); font-weight:500; font-size:clamp(1.6rem,2.8vw,2.6rem); line-height:1.5; letter-spacing:0.03em; }
+.svc-lead { margin-top:28px; font-size:0.98rem; line-height:2.3; color:var(--text-sub); max-width:740px; }
+.svc-triad { margin-top:28px; display:flex; flex-direction:column; gap:6px; }
+.svc-triad p { font-size:0.98rem; line-height:2.2; color:var(--text-sub); padding-left:20px; position:relative; }
+.svc-triad p::before { content:''; position:absolute; left:0; top:0.95em; width:8px; height:8px; background:var(--green); border-radius:50%; }
+.svc-closing { margin-top:28px; font-size:0.98rem; line-height:2.3; color:var(--text-sub); max-width:740px; }
+.svc-list { display:flex; flex-direction:column; }
+.svc-item { display:grid; grid-template-columns:64px 1fr 1.4fr; gap:clamp(16px,3vw,44px); padding:clamp(36px,4.5vh,56px) 0; border-top:1px solid var(--grey-border); align-items:start; }
+.svc-item:last-child { border-bottom:1px solid var(--grey-border); }
+.svc-icon { width:44px; height:44px; margin-top:2px; }
+.svc-icon svg { width:100%; height:100%; }
+.svc-title h3 { font-family:var(--body); font-weight:500; font-size:1.15rem; letter-spacing:0.04em; margin-bottom:8px; color:var(--green); }
+.svc-title small { font-family:var(--ui); font-size:0.68rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--grey-light); }
+.svc-desc { font-size:0.98rem; line-height:2.2; color:var(--text-sub); }
+.svc-more { display:inline-flex; align-items:center; gap:6px; margin-top:12px; font-family:var(--ui); font-size:0.72rem; font-weight:400; letter-spacing:0.12em; text-transform:uppercase; color:var(--green); cursor:pointer; border:none; background:none; padding:0; transition:opacity 0.3s; }
+.svc-more:hover { opacity:0.7; }
+.svc-more svg { width:14px; height:14px; transition:transform 0.4s var(--ease); }
+.svc-item.open .svc-more svg { transform:rotate(180deg); }
+.svc-detail { grid-column:1/-1; max-height:0; overflow:hidden; transition:max-height 0.6s var(--ease),opacity 0.4s var(--ease); opacity:0; }
+.svc-item.open .svc-detail { max-height:800px; opacity:1; }
+.svc-detail-inner { padding:clamp(28px,3vh,44px) 0 8px; display:grid; grid-template-columns:1fr 1fr 1fr; gap:clamp(24px,3vw,44px); }
+.svc-detail-col { padding:24px; background:var(--grey-bg); border-left:2px solid var(--grey-border); }
+.svc-detail-col:nth-child(1) { border-color:var(--amber); }
+.svc-detail-col:nth-child(2) { border-color:var(--green); }
+.svc-detail-col:nth-child(3) { border-color:var(--grey); }
+.svc-detail-label { font-family:var(--ui); font-size:0.62rem; font-weight:500; letter-spacing:0.2em; text-transform:uppercase; margin-bottom:12px; }
+.svc-detail-col:nth-child(1) .svc-detail-label { color:var(--amber); }
+.svc-detail-col:nth-child(2) .svc-detail-label { color:var(--green); }
+.svc-detail-col:nth-child(3) .svc-detail-label { color:var(--grey); }
+.svc-detail-col p { font-size:0.9rem; line-height:2; color:var(--text-sub); }
+.svc-detail-tags { display:flex; flex-wrap:wrap; gap:8px; margin-top:4px; }
+.svc-detail-tags span { font-size:0.78rem; color:var(--text-sub); background:var(--white); padding:4px 12px; border:1px solid var(--grey-border); white-space:nowrap; }
+
+/* CEO */
+.ceo { background:var(--grey-bg); position:relative; overflow:hidden; }
+.ceo-grid { display:grid; grid-template-columns:0.65fr 1.35fr; gap:clamp(48px,8vw,120px); align-items:start; }
+.ceo-left { position:sticky; top:16vh; }
+.ceo-photo { width:100%; aspect-ratio:3/4; margin-bottom:20px; position:relative; overflow:hidden; }
+.ceo-photo img { width:100%; height:100%; object-fit:cover; object-position:center top; display:block; filter:brightness(0.88) saturate(0.8); }
+.ceo-photo::after { content:''; position:absolute; inset:0; background:rgba(111,148,36,0.03); pointer-events:none; }
+.ceo-role { font-family:var(--ui); font-size:0.65rem; letter-spacing:0.22em; text-transform:uppercase; color:var(--green); margin-bottom:6px; }
+.ceo-name { font-family:var(--body); font-weight:500; font-size:1.2rem; letter-spacing:0.06em; }
+.ceo-name-en { font-family:var(--ui); font-size:0.78rem; letter-spacing:0.08em; color:var(--grey); margin-top:2px; }
+.ceo-body p { font-size:1rem; line-height:2.3; color:var(--text-sub); margin-bottom:24px; }
+
+/* CONTACT */
+.contact { text-align:center; padding:clamp(100px,14vh,180px) 0; position:relative; overflow:hidden; }
+.contact h2 { font-family:var(--heading-jp); font-weight:500; font-size:clamp(1.5rem,2.6vw,2.4rem); margin-bottom:32px; letter-spacing:0.04em; }
+.contact-btn { display:inline-block; font-family:var(--ui); font-size:0.76rem; font-weight:400; letter-spacing:0.18em; text-transform:uppercase; color:var(--green); text-decoration:none; padding:16px 52px; background:transparent; border:1.5px solid var(--green); transition:all 0.4s var(--ease); }
+.contact-btn:hover { background:var(--green); color:var(--white); }
+
+/* ACCESS */
+.access { background:var(--grey-bg); }
+.access-inner { display:grid; grid-template-columns:3fr 2fr; min-height:480px; }
+.access-map { width:100%; height:100%; min-height:400px; overflow:hidden; }
+.access-map iframe { width:100%; height:100%; border:0; display:block; }
+.access-right { padding:clamp(48px,6vh,80px) clamp(40px,5vw,80px); display:flex; flex-direction:column; justify-content:center; }
+.access-info dl { margin-bottom:28px; }
+.access-info dt { font-family:var(--ui); font-size:0.65rem; font-weight:500; letter-spacing:0.22em; text-transform:uppercase; color:var(--green); margin-bottom:8px; }
+.access-info dd { font-size:0.95rem; line-height:2; color:var(--text-sub); }
+.access-info dd a { color:var(--text-sub); text-decoration:none; border-bottom:1px solid var(--grey-border); transition:color 0.3s,border-color 0.3s; }
+.access-info dd a:hover { color:var(--green); border-color:var(--green); }
+
+/* FOOTER */
+footer { padding:32px clamp(28px,5vw,80px); display:flex; justify-content:center; align-items:center; background:var(--grey-bg); border-top:1px solid var(--grey-border); }
+.footer-copy { font-family:var(--ui); font-size:0.68rem; letter-spacing:0.06em; color:var(--grey-light); }
+
+/* ANIMATIONS */
+@keyframes fadeUp { to { opacity:1; transform:translateY(0); } }
+@keyframes fadeIn { to { opacity:1; } }
+@keyframes pulse { 0%,100% { transform:scaleY(1); opacity:0.35; } 50% { transform:scaleY(0.3); opacity:0.7; } }
+.rv { opacity:0; transform:translateY(24px); transition:opacity 0.9s var(--ease),transform 0.9s var(--ease); }
+.rv.vis { opacity:1; transform:translateY(0); }
+.rvs > * { opacity:0; transform:translateY(18px); transition:opacity 0.7s var(--ease),transform 0.7s var(--ease); }
+.rvs.vis > * { opacity:1; transform:translateY(0); }
+.rvs.vis > *:nth-child(1) { transition-delay:0s; }
+.rvs.vis > *:nth-child(2) { transition-delay:0.07s; }
+.rvs.vis > *:nth-child(3) { transition-delay:0.14s; }
+.rvs.vis > *:nth-child(4) { transition-delay:0.21s; }
+.rvs.vis > *:nth-child(5) { transition-delay:0.28s; }
+
+/* RESPONSIVE */
+@media (max-width:768px) {
+  html { font-size:16px; }
+  .nav-links { display:none; }
+  .hero { grid-template-columns:1fr; min-height:auto; max-height:none; }
+  .hero::before { width:4px; }
+  .hero-photo { height:50vw; min-height:200px; }
+  .hero-inner { padding:100px 24px 48px; }
+  .hero-scroll { display:none; }
+  .about-deco { display:none; }
+  .about-grid { grid-template-columns:1fr; gap:32px; }
+  .about-heading { position:static; }
+  .svc-item { grid-template-columns:44px 1fr; gap:16px; }
+  .svc-desc { grid-column:1/-1; }
+  .svc-detail-inner { grid-template-columns:1fr; gap:16px; }
+  .ceo-grid { grid-template-columns:1fr; gap:32px; }
+  .ceo-left { position:static; max-width:240px; }
+  .access-inner { grid-template-columns:1fr; }
+  .access-map { min-height:280px; }
+  footer { padding:24px 20px; }
+}
+
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="#" class="nav-logo"><img src="https://n0buyuk1m13.github.io/alllign-map/logo.svg" alt="alllign partners" class="nav-logo-img"></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#ceo">Message</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#access">Access</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <h1>
+      <span class="line">構想は、</span>
+      <span class="line"><span class="green">実行</span>で</span>
+      <span class="line">証明するもの。</span>
+    </h1>
+    <p class="hero-sub">戦略と現場の断絶に向き合い、<br>意思決定が成果に変わるまで、一気通貫で動く。</p>
+  </div>
+  <div class="hero-photo">
+    <img src="https://n0buyuk1m13.github.io/alllign-map/hero.jpg" alt="">
+  </div>
+  <span class="hero-scroll">Scroll</span>
+</section>
+
+<div class="divider"></div>
+
+<section class="about" id="about">
+  <svg class="about-deco" viewBox="0 0 180 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="20" cy="20" r="2" fill="#6f9424"/><circle cx="60" cy="20" r="2" fill="#6f9424"/><circle cx="100" cy="20" r="2" fill="#6f9424"/><circle cx="140" cy="20" r="2" fill="#6f9424"/>
+    <circle cx="20" cy="60" r="2" fill="#8ebd2e"/><circle cx="60" cy="60" r="2" fill="#8ebd2e"/><circle cx="100" cy="60" r="2" fill="#8ebd2e"/><circle cx="140" cy="60" r="2" fill="#8ebd2e"/>
+    <circle cx="20" cy="100" r="2" fill="#6f9424"/><circle cx="60" cy="100" r="2" fill="#6f9424"/><circle cx="100" cy="100" r="2" fill="#6f9424"/><circle cx="140" cy="100" r="2" fill="#6f9424"/>
+    <circle cx="20" cy="140" r="2" fill="#8ebd2e"/><circle cx="60" cy="140" r="2" fill="#8ebd2e"/><circle cx="100" cy="140" r="2" fill="#8ebd2e"/><circle cx="140" cy="140" r="2" fill="#8ebd2e"/>
+    <circle cx="20" cy="180" r="2" fill="#6f9424"/><circle cx="60" cy="180" r="2" fill="#6f9424"/><circle cx="100" cy="180" r="2" fill="#6f9424"/><circle cx="140" cy="180" r="2" fill="#6f9424"/>
+    <circle cx="20" cy="220" r="2" fill="#8ebd2e"/><circle cx="60" cy="220" r="2" fill="#8ebd2e"/><circle cx="100" cy="220" r="2" fill="#8ebd2e"/><circle cx="140" cy="220" r="2" fill="#8ebd2e"/>
+  </svg>
+  <div class="container">
+    <div class="about-grid">
+      <div>
+        <p class="label rv">About</p>
+        <h2 class="about-heading rv">断絶を、<br><em>構造から</em><br>変える。</h2>
+      </div>
+      <div class="about-body rvs">
+        <p>変革プロジェクトが失速するとき、原因はほぼ同じです。経営の意思決定が現場まで届いていないか、現場の実態が経営に上がっていないか。その断絶です。</p>
+        <p>アラインパートナーズは、その断絶を断ち切ることを仕事にしています。構想だけ作って渡す、ではありません。意思決定が現場の実行に変わるところまで、一緒に動きます。</p>
+        <p class="about-accent">変革への意志があれば、規模も業種も問いません。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="origin">
+  <div class="container">
+    <p class="rv">「<strong>覚悟を重ねる</strong>」と「<strong>全力を注ぐ</strong>」。社名に込めた二つの意味。<br>顧客の目指す方向に覚悟を重ね、成果が出るまで全力で向き合う。<br>それが、私たちの変わらない約束です。</p>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="container">
+    <div class="svc-header rv">
+      <p class="label">Services</p>
+      <h2>なぜ、三つの領域<br>すべてに踏み込むのか。</h2>
+      <p class="svc-lead">事業戦略、業務・組織変革、ITマネジメント。私たちが扱うテーマは広範ですが、これらは本来ひとつながりのものです。</p>
+      <div class="svc-triad">
+        <p>戦略だけ作っても、現場が動かなければ変革は進まない。</p>
+        <p>業務を変えたくても、ITの支えなしには実現しない。</p>
+        <p>ITを整えても、経営の意図と繋がっていなければ、変革したという錯覚を生むだけだ。</p>
+      </div>
+      <p class="svc-closing">どの領域も、中途半端に切り出せば片手落ちになる。すべてに責任を持って入れること。それが私たちの解決策です。構想の入口から現場が動き出すその先まで、どのフェーズでも同じ熱量で支援します。</p>
+    </div>
+    <div class="svc-list">
+      <div class="svc-item rv">
+        <div class="svc-icon"><svg viewBox="0 0 44 44" fill="none"><circle cx="22" cy="22" r="18" stroke="#6f9424" stroke-width="1.2"/><circle cx="22" cy="22" r="2" fill="#6f9424"/><path d="M22 6v4M22 34v4M6 22h4M34 22h4" stroke="#6f9424" stroke-width="1"/><polygon points="22,10 26,22 22,26 18,22" fill="#8ebd2e" opacity="0.3"/><polygon points="22,34 18,22 22,18 26,22" fill="#506b1a" opacity="0.2"/></svg></div>
+        <div class="svc-title"><h3>事業戦略策定</h3><small>Business Strategy</small></div>
+        <div>
+          <p class="svc-desc">戦略の仕事で本当に難しいのは、分析でも立案でもありません。「この方向で行く」という意思決定を組織に根付かせ、実行の推進力に変えることです。</p>
+          <button class="svc-more" onclick="this.closest('.svc-item').classList.toggle('open')">Detail<svg viewBox="0 0 14 14" fill="none"><path d="M3 5.5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+        </div>
+        <div class="svc-detail"><div class="svc-detail-inner">
+          <div class="svc-detail-col"><p class="svc-detail-label">よくある課題</p><p>精緻な分析、説得力のある資料、承認された計画。それでも組織が動かない。戦略が機能しないとき、原因が戦略そのものにあることは稀です。</p></div>
+          <div class="svc-detail-col"><p class="svc-detail-label">私たちのアプローチ</p><p>戦略は、作った時点では何も変えていません。組織に根付き、現場の行動に変わって初めて、価値を持ちます。私たちは、そこまでを射程に入れて戦略を設計します。</p></div>
+          <div class="svc-detail-col"><p class="svc-detail-label">テーマ例</p><div class="svc-detail-tags"><span>長期・中期経営計画</span><span>デジタル戦略</span><span>ビジネスモデル変革</span><span>事業再生計画</span><span>新規事業構想</span><span>市場分析・洞察</span></div></div>
+        </div></div>
+      </div>
+      <div class="svc-item rv">
+        <div class="svc-icon"><svg viewBox="0 0 44 44" fill="none"><circle cx="22" cy="10" r="4" stroke="#6f9424" stroke-width="1.2"/><circle cx="12" cy="32" r="4" stroke="#6f9424" stroke-width="1.2"/><circle cx="32" cy="32" r="4" stroke="#6f9424" stroke-width="1.2"/><line x1="22" y1="14" x2="12" y2="28" stroke="#8ebd2e" stroke-width="1"/><line x1="22" y1="14" x2="32" y2="28" stroke="#8ebd2e" stroke-width="1"/><line x1="16" y1="32" x2="28" y2="32" stroke="#506b1a" stroke-width="1" stroke-dasharray="2 2"/></svg></div>
+        <div class="svc-title"><h3>業務・組織変革</h3><small>BPR / Organization</small></div>
+        <div>
+          <p class="svc-desc">業務改革が現場に嫌われるとき、たいてい設計者が現場を知らないことが原因です。経営層との対話と現場への深い関与を、同時に行います。</p>
+          <button class="svc-more" onclick="this.closest('.svc-item').classList.toggle('open')">Detail<svg viewBox="0 0 14 14" fill="none"><path d="M3 5.5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+        </div>
+        <div class="svc-detail"><div class="svc-detail-inner">
+          <div class="svc-detail-col"><p class="svc-detail-label">よくある課題</p><p>正しいはずのプロセスが根付かない。数字は改善したのに、現場の疲弊は増している。そういう結果を、私たちは成功とは呼びません。</p></div>
+          <div class="svc-detail-col"><p class="svc-detail-label">私たちのアプローチ</p><p>経営の言葉を現場の動きに変換し、現場の実態を経営の判断に繋げる。組織構造・業務プロセス・人と文化、その三つを一体で動かすことが、変革を定着させる条件です。</p></div>
+          <div class="svc-detail-col"><p class="svc-detail-label">テーマ例</p><div class="svc-detail-tags"><span>全社業務機能変革</span><span>業務プロセス変革（BPR）</span><span>アウトソーシング戦略</span><span>業務コスト・調達コスト削減</span><span>人材育成戦略</span><span>組織風土改顩</span></div></div>
+        </div></div>
+      </div>
+      <div class="svc-item rv">
+        <div class="svc-icon"><svg viewBox="0 0 44 44" fill="none"><rect x="6" y="8" width="32" height="22" rx="3" stroke="#6f9424" stroke-width="1.3"/><line x1="22" y1="30" x2="22" y2="36" stroke="#6f9424" stroke-width="1.3"/><line x1="14" y1="36" x2="30" y2="36" stroke="#6f9424" stroke-width="1.3" stroke-linecap="round"/><circle cx="30" cy="16" r="5" stroke="#8ebd2e" stroke-width="1.2"/><line x1="30" y1="10" x2="30" y2="11.5" stroke="#8ebd2e" stroke-width="1.2"/><line x1="30" y1="20.5" x2="30" y2="22" stroke="#8ebd2e" stroke-width="1.2"/><line x1="24" y1="16" x2="25.5" y2="16" stroke="#8ebd2e" stroke-width="1.2"/><line x1="34.5" y1="16" x2="36" y2="16" stroke="#8ebd2e" stroke-width="1.2"/><circle cx="30" cy="16" r="2" fill="#8ebd2e" opacity="0.3"/><line x1="12" y1="15" x2="22" y2="15" stroke="#506b1a" stroke-width="1" opacity="0.5"/><line x1="12" y1="19" x2="20" y2="19" stroke="#506b1a" stroke-width="1" opacity="0.5"/><line x1="12" y1="23" x2="18" y2="23" stroke="#506b1a" stroke-width="1" opacity="0.5"/></svg></div>
+        <div class="svc-title"><h3>ITマネジメント変革</h3><small>IT Management</small></div>
+        <div>
+          <p class="svc-desc">IT投資の判断が経営から切り離され、ベンダーに依存した調達が続いている。経営とITを繋いで考えることを、私たちは当然の前提としています。</p>
+          <button class="svc-more" onclick="this.closest('.svc-item').classList.toggle('open')">Detail<svg viewBox="0 0 14 14" fill="none"><path d="M3 5.5l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+        </div>
+        <div class="svc-detail"><div class="svc-detail-inner">
+          <div class="svc-detail-col"><p class="svc-detail-label">よくある課題</p><p>システムはあるのに、経営課題は解決されていない。こうした状況は、ITをITの問題として扱い続けた結果です。</p></div>
+          <div class="svc-detail-col"><p class="svc-detail-label">私たちのアプローチ</p><p>特定ベンダーへの依存なく、経営目標から逆算してIT戦略・投資・運営体制を一貫して設計する。それが、私たちのITマネジメントへの向き合い方です。</p></div>
+          <div class="svc-detail-col"><p class="svc-detail-label">テーマ例</p><div class="svc-detail-tags"><span>IT戦略策定</span><span>IT-PMO</span><span>IT投資・ポートフォリオ評価</span><span>システム導入・刷新支援</span><span>ベンダー選定・マネジメント</span><span>IT組織・運営体制変革</span></div></div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="ceo" id="ceo">
+  <div class="container">
+    <div class="ceo-grid">
+      <div class="ceo-left rv">
+        <p class="label">Message</p>
+        <div class="ceo-photo"><img src="https://n0buyuk1m13.github.io/alllign-map/ceo.jpg" alt="石井 信行"></div>
+        <p class="ceo-role">Founder &amp; CEO</p>
+        <p class="ceo-name">石井 信行</p>
+        <p class="ceo-name-en">Nobuyuki Ishii</p>
+      </div>
+      <div class="ceo-body rvs">
+        <p>練りこまれた戦略が、なぜ途中で力を失うのか。丁寧に作られた計画が、なぜ現場で形を変えてしまうのか。</p>
+        <p>問題は多くの場合、構想の質ではなく、構想と実行の間にある断絶にある。そう確信するようになりました。</p>
+        <p>アラインパートナーズを立ち上げたのは、その断絶に、もっと自由に、もっと深く向き合うためです。構想から実行まで、一気通貫で責任を持つ。それが、私たちの仕事のやり方です。</p>
+        <p>「alllign」には、覚悟を重ねるalignと、全力を注ぐall in、二つの意味を込めています。顧客の目指す方向に覚悟を重ね、成果が出るまで全力を注ぐ。それが、私たちの変わらない約束です。</p>
+        <p>変革を前に進めたいと感じたとき、ぜひ一度お声がけください。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="contact" id="contact">
+  <div class="container">
+    <h2 class="rv">変革への想い、お聞かせください。</h2>
+    <a href="mailto:contact@alllign.com" class="contact-btn rv">Contact Us</a>
+  </div>
+</section>
+
+<section class="access" id="access">
+  <div class="access-inner">
+    <div class="access-map rv">
+      <iframe src="https://n0buyuk1m13.github.io/alllign-map/" allowfullscreen="" loading="lazy"></iframe>
+    </div>
+    <div class="access-right">
+      <p class="label rv">Access</p>
+      <div class="access-info rvs">
+        <dl><dt>Address</dt><dd>〒106-0044<br>東京都港区東麻布1-4-2<br>THE WORKERS &amp; CO 904</dd></dl>
+        <dl><dt>Station</dt><dd>都営大江戸線「赤羽橋駅」赤羽橋口 徒歩6分<br>東京メトロ南北線「麻布十番駅」6番出口 徒歩9分<br>東京メトロ日比谷線「神谷町駅」2番出口 徒歩9分</dd></dl>
+        <dl><dt>Contact</dt><dd><a href="mailto:contact@alllign.com">contact@alllign.com</a></dd></dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="footer-copy">Copyright&copy;2026 alllign partners LLC. All Rights Reserved.</p>
+</footer>
+
+<script>
+const io = new IntersectionObserver(es => {
+  es.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); });
+}, { threshold: 0.1, rootMargin: '0px 0px -20px 0px' });
+document.querySelectorAll('.rv,.rvs').forEach(el => io.observe(el));
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', scrollY > 50);
+});
+</script>
+
+</body>
+</html>
